@@ -47,7 +47,14 @@
   <a class="brand" href="#inicio" aria-label="Ir al inicio"><img src="imagenes/unahur.png" alt="Universidad Nacional de Hurlingham"></a>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menú</button>
   <nav id="main-nav" aria-label="Navegación principal">
-    <a href="#proyecto">Proyecto</a><a href="#materiales">Materiales</a><a href="#trabajos-practicos">Trabajos prácticos</a><a href="#equipo">Equipo</a><a href="formacion-docente.html">Formación docente</a><a href="galeria.html">Momentos</a>
+    <a href="#proyecto">Proyecto</a><div class="nav-group">
+      <a href="recorrido.html">+TEC UNAHUR</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-recorrido" aria-label="Mostrar las páginas del proyecto +TEC UNAHUR">▾</button>
+      <div class="submenu" id="submenu-recorrido">
+        <a href="recorrido.html">Avances y resultados</a>
+        <a href="jadicc-2026.html">JADiCC 2026</a>
+      </div>
+    </div><a href="#materiales">Materiales</a><a href="#trabajos-practicos">Trabajos prácticos</a><a href="#equipo">Equipo</a><a href="formacion-docente.html">Formación docente</a><a href="galeria.html">Momentos</a>
    
   </nav>
 </header>
@@ -59,12 +66,12 @@
     </div></div>
     <div class="hero-art"><img src="imagenes/pilas-bloques-u7.png" alt="Cuatro escenarios de Pilas Bloques con Mañic, tomates, lechugas y ensaladeras"></div>
   </section>
-  <section class="stats" aria-label="Síntesis del proyecto"><div><strong>6</strong><span>guías prácticas</span></div><div><strong>7</strong><span>presentaciones</span></div><div><strong>5</strong><span>trabajos prácticos</span></div><div><strong>1</strong><span>experiencia compartida</span></div></section>
+  <section class="stats" aria-label="Síntesis del proyecto"><div><strong>6</strong><span>guías prácticas</span></div><div><strong>7</strong><span>presentaciones</span></div><div><strong>6</strong><span>trabajos prácticos</span></div><div><strong>1</strong><span>experiencia compartida</span></div></section>
 
   <section class="section project" id="proyecto"><div class="section-heading"><p class="eyebrow">El proyecto</p><h2>Materiales pensados para aprender haciendo</h2></div><div class="project-grid"><p class="project-lead">La propuesta reformula la enseñanza de Introducción a la Lógica y Problemas Computacionales mediante Pilas Bloques, contenidos propios y secuencias de desafíos.</p><div class="principles"><article><span class="feature-icon" aria-hidden="true">01</span><div><h3>Progresión didáctica</h3><p>Una secuencia gradual, desde los primeros programas hasta parámetros.</p></div></article><article><span class="feature-icon" aria-hidden="true">02</span><div><h3>Desafíos propios</h3><p>Escenarios diseñados para poner en juego cada concepto de programación.</p></div></article><article><span class="feature-icon" aria-hidden="true">03</span><div><h3>Material reutilizable</h3><p>Recursos adaptables y reutilizables en distintas propuestas de enseñanza.</p></div></article></div></div></section>
 
   <section class="section materials" id="materiales"><div class="section-heading row-heading"><div><p class="eyebrow">Colección didáctica</p><h2>Recorridos de aprendizaje</h2></div><p>Las guías, las presentaciones y los desafíos asociados se organizan por unidad.</p></div><div class="guide-grid">
-    <article class="guide-card"><div class="guide-number">01</div><div class="guide-content"><p>UNIDAD DISPONIBLE</p><h3>Programación</h3><span>Descomposición y reutilización</span><div class="resource-links"><a href="materiales/p1-presentacion.html" target="_blank" rel="noopener">▣ Ver presentación</a></div></div></article>
+    <article class="guide-card"><div class="guide-number">01</div><div class="guide-content"><p>UNIDAD DISPONIBLE</p><h3>Programación</h3><span>Programas, lenguajes y paradigmas</span><div class="resource-links"><a href="materiales/p1-presentacion.html" target="_blank" rel="noopener">▣ Ver presentación</a></div></div></article>
     <article class="guide-card"><div class="guide-number">02</div><div class="guide-content"><p>UNIDAD DISPONIBLE</p><h3>Procedimientos</h3><span>Descomposición y reutilización</span><div class="resource-links"><a href="materiales/P2_Procedimientos.html" target="_blank" rel="noopener">▧ Ver guía</a><a href="materiales/p2-presentacion.html" target="_blank" rel="noopener">▣ Ver presentación</a></div></div></article>
     <article class="guide-card"><div class="guide-number">03</div><div class="guide-content"><p>UNIDAD DISPONIBLE</p><h3>Repetición simple</h3><span>Patrones y bloques repetitivos</span><div class="resource-links"><a href="materiales/P3_Repeticion_Simple.html" target="_blank" rel="noopener">▧ Ver guía</a><a href="materiales/p3-presentacion.html" target="_blank" rel="noopener">▣ Ver presentación</a></div></div></article>
     <article class="guide-card"><div class="guide-number">04</div><div class="guide-content"><p>UNIDAD DISPONIBLE</p><h3>Alternativa condicional</h3><span>Decisiones según el escenario</span><div class="resource-links"><a href="materiales/P4_Alternativa_Condicional.html" target="_blank" rel="noopener">▧ Ver guía</a><a href="materiales/p4-presentacion.html" target="_blank" rel="noopener">▣ Ver presentación</a></div></div></article>
@@ -80,6 +87,7 @@
     <article class="tp-card"><div class="tp-meta"><span>Primer cuatrimestre · 2026</span><strong>TP 1</strong></div><div class="tp-body"><span class="tp-symbol" aria-hidden="true">▤</span><h3>Programando con Memoria</h3><p>Producción visual sobre Memoria, Verdad y Justicia a 50 años del golpe cívico-militar.</p><div class="tp-actions"><a href="trabajos-practicos/tp1-memoria-1c-2026.html" target="_blank" rel="noopener">Ver consigna</a><a href="https://padlet.com/julietatesarmolina1/tp1-introduccion-a-la-logica-y-problemas-computacionales-f5261ea67knpele0" target="_blank" rel="noopener">Ver producciones estudiantiles ↗</a></div></div></article>
     <article class="tp-card"><div class="tp-meta"><span>Primer cuatrimestre · 2026</span><strong>TP 2</strong></div><div class="tp-body"><span class="tp-symbol" aria-hidden="true">▤</span><h3>Crear un desafío con parámetros</h3><p>Diseño de un ejercicio propio utilizando el creador de desafíos de Pilas Bloques.</p><div class="tp-actions"><a href="trabajos-practicos/tp2-parametros-1c-2026.html" target="_blank" rel="noopener">Ver consigna</a><a href="https://padlet.com/julietatesarmolina1/tp2-introduccion-a-la-logica-y-problemas-computacionales-2fila92r1qe0gdre" target="_blank" rel="noopener">Ver producciones estudiantiles ↗</a></div></div></article>
     <article class="tp-card"><div class="tp-meta"><span>Segundo cuatrimestre · 2026</span><strong>TP 1</strong></div><div class="tp-body"><span class="tp-symbol" aria-hidden="true">▤</span><h3>Malvinas: territorio, soberanía e identidad</h3><p>Producción visual grupal mediante procedimientos y repeticiones simples.</p><div class="tp-actions"><a href="trabajos-practicos/tp1-malvinas-2c-2026.html" target="_blank" rel="noopener">Ver consigna</a><a href="https://padlet.com/facundoleonelpaz/tp1-introduccion-a-la-logica-y-problemas-computacionales-4b8y18p15pit0lcy" target="_blank" rel="noopener">Ver producciones estudiantiles ↗</a></div></div></article>
+    <article class="tp-card"><div class="tp-meta"><span>Segundo cuatrimestre · 2026</span><strong>TP 2</strong></div><div class="tp-body"><span class="tp-symbol" aria-hidden="true">▤</span><h3>Procedimientos con parámetros</h3><p>Crear un desafío en el que convenga usar procedimientos con parámetros, resolver el de otro grupo y comparar las soluciones.</p><div class="tp-actions"><a href="trabajos-practicos/tp2-parametros-2c-2026.html" target="_blank" rel="noopener">Ver consigna</a><a href="https://padlet.com/tmolinajulietatv/tp2-introduccion-a-la-logica-y-problemas-computacionales-s024nhvfu0h1y5b45vga/" target="_blank" rel="noopener">Ver producciones estudiantiles ↗</a></div></div></article>
   </div></section>
 
   <section class="challenge-band"><div><p class="eyebrow light">Producción original</p><h2>Desafíos para aprender programación resolviendo problemas</h2><p>Cada actividad combina una consigna, uno o más escenarios y una intención pedagógica claramente definida.</p></div><div class="challenge-image"><img src="imagenes/galeria/pilas1.jpg" alt="Programa y escenario de un desafío creado en Pilas Bloques"></div></section>
@@ -88,6 +96,11 @@
     <div class="section-heading"><p class="eyebrow">Formación docente</p><h2 id="formacion-titulo">Una jornada para pensar desafíos</h2></div>
     <p>El equipo docente participó de una jornada de formación sobre Pilas Bloques en el campo de deportes de la UNAHUR, con Rocío González y Alfredo Sanzo.</p>
     <a class="primary-button" href="formacion-docente.html">Conocer la jornada y ver las fotos →</a>
+  </section>
+  <section class="section" aria-labelledby="jadicc-titulo">
+    <div class="section-heading"><p class="eyebrow">JADiCC 2026 · Presentación de experiencia</p><h2 id="jadicc-titulo">La experiencia en las Jornadas de Didáctica</h2></div>
+    <p>El 30 de octubre presentamos «De la lógica a la programación mediante desafíos» en las Jornadas Argentinas de Didáctica de las Ciencias de la Computación, en la FCyT de la UADER (Concepción del Uruguay): cómo transformamos la propuesta de enseñanza en una asignatura con más de 2.300 estudiantes.</p>
+    <a class="primary-button" href="jadicc-2026.html">Conocer la experiencia →</a>
   </section>
   <section class="moments-invite" aria-labelledby="momentos-titulo">
     <div class="moments-collage" aria-hidden="true">
@@ -101,9 +114,9 @@
     </div>
   </section>
 </main>
-<footer><div><strong>Introducción a la Lógica y Problemas Computacionales</strong><span>Universidad Nacional de Hurlingham · <span data-year>2026</span></span></div><p>PROYECTOS DE ENSEÑANZA CON
+<footer><div><strong>Introducción a la Lógica y Problemas Computacionales</strong><span>Universidad Nacional de Hurlingham · <span data-year>2026</span></span></div><div class="footer-contact"><p>PROYECTOS DE ENSEÑANZA CON
 
 TECNOLOGÍAS DE LA UNAHUR:
-“+TEC UNAHUR 2025”</p></footer>
+“+TEC UNAHUR 2025”</p><p>Contacto: <a href="mailto:informatica@unahur.edu.ar">informatica@unahur.edu.ar</a></p></div></footer>
 </body>
 </html>

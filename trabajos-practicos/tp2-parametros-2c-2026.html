@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../imagenes/Favicon_Pilas_Bloques_ILYPC/favicon.ico" sizes="any">
+    <link rel="icon" href="../imagenes/Favicon_Pilas_Bloques_ILYPC/favicon-pilas-bloques.svg" type="image/svg+xml">
+    <link rel="icon" href="../imagenes/Favicon_Pilas_Bloques_ILYPC/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../imagenes/Favicon_Pilas_Bloques_ILYPC/favicon-192.png">
+    <title>TP 2 — Procedimientos con parámetros · ILYPC · UNAHUR</title>
+    <style>
+      :root {
+        --ink: #0f2a4a;
+        --ink-soft: #3a536f;
+        --navy: #13294b;
+        --navy-deep: #0c1d38;
+        --accent: #2e7d32; /* verde UNAHUR */
+        --accent-soft: #e3f0e4;
+        --blue: #1d4ed8;
+        --blue-soft: #eaf1ff;
+        --paper: #f4f6fb;
+        --card: #ffffff;
+        --line: #e3e8f0;
+        --muted: #6b7c93;
+        --warn-bg: #fff7e6;
+        --warn-line: #f0c560;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      a {
+        color: inherit;
+      }
+
+      /* ---------- Layout ---------- */
+      .shell {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        width: 300px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          180deg,
+          var(--navy) 0%,
+          var(--navy-deep) 100%
+        );
+        color: #dfe7f3;
+        padding: 0 0 40px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 24px 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .brand .logo-plate {
+        background: #fff;
+        border-radius: 10px;
+        padding: 12px 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        width: 100%;
+      }
+      .brand .logo-plate img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .brand-sub {
+        font-size: 12px;
+        color: #9fb3d1;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        font-weight: 600;
+        padding-left: 2px;
+      }
+
+      .nav-group {
+        padding: 22px 24px 4px;
+      }
+      .nav-group .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #8aa0c4;
+        margin: 0 0 12px;
+        font-weight: 700;
+      }
+      .nav-item {
+        display: block;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin-bottom: 4px;
+        color: #cdd9ec;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.15s;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: rgba(46, 125, 50, 0.22);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .nav-note {
+        margin: 26px 24px 0;
+        padding: 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 12.5px;
+        color: #aebfd9;
+        line-height: 1.5;
+      }
+
+      /* ---------- Main ---------- */
+      .main {
+        flex: 1;
+        padding: 40px clamp(20px, 5vw, 64px) 80px;
+        max-width: 1100px;
+      }
+
+      .header-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 30px 34px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        box-shadow: 0 1px 3px rgba(15, 42, 74, 0.05);
+      }
+      .header-card .header-logo {
+        height: 58px;
+        width: auto;
+        flex-shrink: 0;
+      }
+      .header-card .kicker {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .header-card h2 {
+        margin: 0;
+        font-size: 27px;
+        color: var(--ink);
+        letter-spacing: -0.3px;
+      }
+      .header-card p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .quote {
+        margin: 30px 0 26px;
+        padding: 22px 28px;
+        border-left: 5px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 12px 12px 0;
+        font-style: italic;
+        font-size: 16px;
+        color: var(--ink-soft);
+      }
+
+      .intro {
+        background: var(--blue-soft);
+        border-left: 5px solid var(--blue);
+        border-radius: 0 12px 12px 0;
+        padding: 20px 26px;
+        margin-bottom: 34px;
+      }
+      .intro h3 {
+        margin: 0 0 6px;
+        color: var(--blue);
+        font-size: 18px;
+      }
+      .intro p {
+        margin: 0;
+        color: #33476b;
+        font-size: 14.5px;
+      }
+
+      .section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 30px 34px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(15, 42, 74, 0.05);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .badge {
+        display: inline-block;
+        margin-left: 8px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        text-transform: none;
+        letter-spacing: 0.3px;
+        vertical-align: middle;
+      }
+      .section h3 {
+        margin: 2px 0 16px;
+        font-size: 21px;
+        color: var(--ink);
+      }
+      .section p {
+        margin: 0 0 14px;
+        color: #2a3d57;
+        font-size: 15.5px;
+      }
+      .section p:last-child {
+        margin-bottom: 0;
+      }
+      .label {
+        font-size: 12px;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin: 22px 0 10px;
+      }
+
+      .rule {
+        margin: 6px 0 18px;
+        padding: 16px 20px;
+        border-radius: 12px;
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-line);
+        font-size: 15px;
+        color: #5a4410;
+      }
+      .rule strong {
+        color: #3d2e05;
+      }
+
+      ol.deliver,
+      ul.steps {
+        margin: 0;
+        padding-left: 0;
+        list-style: none;
+        counter-reset: item;
+      }
+      ol.deliver li {
+        position: relative;
+        padding: 14px 16px 14px 56px;
+        margin-bottom: 12px;
+        background: var(--paper);
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        font-size: 15px;
+      }
+      ol.deliver li::before {
+        counter-increment: item;
+        content: counter(item);
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      ol.deliver li b {
+        color: var(--ink);
+      }
+
+      .pending {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        background: #fbfcfe;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 0;
+      }
+      .pending .chip {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .pending .chip b {
+        color: var(--ink-soft);
+      }
+
+      .footer {
+        margin-top: 34px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+      }
+
+      @media (max-width: 860px) {
+        .sidebar {
+          display: none;
+        }
+        .header-card {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      .header-card h1 {
+        margin: 0;
+        font-size: 27px;
+        line-height: 1.3;
+      }
+      .section h2 {
+        font-size: 23px;
+        margin: 3px 0 18px;
+      }
+      .section h3 {
+        font-size: 18px;
+        margin: 24px 0 10px;
+      }
+      .section li {
+        margin-bottom: 10px;
+      }
+      .main {
+        min-width: 0;
+      }
+      .section {
+        overflow-wrap: anywhere;
+      }
+      a:focus-visible {
+        outline: 3px solid #1d4ed8;
+        outline-offset: 4px;
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -100px;
+        background: white;
+        padding: 12px;
+        z-index: 10;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .section,
+      .intro {
+        scroll-margin-top: 20px;
+      }
+      .date-list dt {
+        font-weight: 700;
+      }
+      .date-list dd {
+        margin: 0 0 12px;
+      }
+      .muted {
+        color: #44546a;
+      }
+      .brand-sub {
+        color: #c5d3e7;
+      }
+      .nav-group .eyebrow {
+        color: #b8c9e4;
+      }
+      @media (max-width: 860px) {
+        .mobile-nav {
+          display: block;
+          padding: 16px;
+          background: white;
+          margin-bottom: 20px;
+        }
+        .mobile-nav a {
+          display: inline-block;
+          margin: 5px 12px 5px 0;
+        }
+        .main {
+          padding: 20px 16px 40px;
+        }
+        .section,
+        .header-card {
+          padding: 24px 20px;
+        }
+        .header-card {
+          text-align: left;
+          align-items: flex-start;
+        }
+        .header-card h1 {
+          font-size: 24px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          color: black;
+          font-size: 11pt;
+        }
+        .sidebar,
+        .mobile-nav,
+        .skip {
+          display: none;
+        }
+        .shell {
+          display: block;
+        }
+        .main {
+          max-width: none;
+          padding: 0;
+        }
+        .section,
+        .header-card,
+        .intro,
+        .quote {
+          background: white;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+          padding: 0;
+          margin: 0 0 20px;
+          color: black;
+        }
+        .section h2,
+        .section h3 {
+          break-after: avoid;
+        }
+        li {
+          break-inside: avoid;
+        }
+        a {
+          color: black;
+        }
+        .footer {
+          font-size: 9pt;
+        }
+        .tag {
+          color: black;
+        }
+      }
+      .boton-creador {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: #2e7d32;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .boton-creador:hover {
+        background-color: #205a24;
+      }
+
+      .boton-creador:focus-visible {
+        outline: 3px solid #13294b;
+        outline-offset: 3px;
+      }
+      .enlace-provisorio {
+        font-size: 0.9rem !important;
+        color: #44546a !important;
+      }
+    
+.project-return{position:sticky;top:0;z-index:1200;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;background:#17332b;color:white;box-shadow:0 3px 12px rgba(0,0,0,.2);font-family:Arial,sans-serif}.project-return span{font-size:14px;font-weight:700}.project-return a{display:inline-flex;align-items:center;padding:8px 12px;border-radius:7px;background:#cbe86b;color:#17332b;font-size:13px;font-weight:800;text-decoration:none}.project-return a:hover,.project-return a:focus{background:white;outline:3px solid #cbe86b;outline-offset:2px}@media(max-width:600px){.project-return{align-items:flex-start;flex-direction:column}}@media print{.project-return{display:none!important}}
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#tp2">Ir al contenido principal</a>
+<div class="project-return" role="navigation" aria-label="Navegación del proyecto"><span>TP 2 · Procedimientos con parámetros</span><a href="../index.html#trabajos-practicos">← Volver al sitio del proyecto</a></div>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo-plate">
+            <img
+              style="width: 50%; margin: 0 auto"
+              src="data:image/jpeg;base64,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"
+              alt="Universidad Nacional de Hurlingham"
+            />
+          </div>
+          <span class="brand-sub">ILYPC · 2026</span>
+        </div>
+
+        <nav class="nav-group" aria-label="Secciones del trabajo">
+          <p class="eyebrow">En este TP</p>
+          <a class="nav-item" href="#objetivo">Objetivo</a
+          ><a class="nav-item" href="#tarea">Organización</a
+          ><a class="nav-item" href="#etapa1">Etapa 1 · Crear</a
+          ><a class="nav-item" href="#etapa2">Etapa 2 · Resolver</a
+          ><a class="nav-item" href="#cierre">Comparar soluciones</a
+          ><a class="nav-item" href="#evaluacion">Evaluación</a
+          ><a class="nav-item" href="#entrega">Fechas y entregas</a>
+        </nav>
+        <div class="nav-note">
+          No hay un único desafío esperado. Cada grupo puede crear una propuesta
+          diferente que cumpla las condiciones del trabajo.
+        </div>
+      </aside>
+      <main class="main" id="tp2">
+        <nav class="mobile-nav" aria-label="Secciones del trabajo">
+          <a href="#objetivo">Objetivo</a><a href="#tarea">Organización</a
+          ><a href="#etapa1">Etapa 1 · Crear</a
+          ><a href="#etapa2">Etapa 2 · Resolver</a
+          ><a href="#cierre">Comparar soluciones</a
+          ><a href="#evaluacion">Evaluación</a
+          ><a href="#entrega">Fechas y entregas</a>
+        </nav>
+        <header class="header-card">
+          <div>
+            <div class="kicker">Trabajo práctico 2 · Grupal</div>
+            <h1>Procedimientos con parámetros</h1>
+            <p>Crear un desafío y resolver el de otro grupo</p>
+            <p>
+              Introducción a la Lógica y Problemas Computacionales · UNAHUR ·
+              Segundo cuatrimestre 2026
+            </p>
+          </div>
+        </header>
+        <section class="intro" id="objetivo">
+          <h2>Objetivo</h2>
+          <p>
+            Comprender la utilidad de los procedimientos con parámetros al crear
+            un desafío, resolver el de otro grupo y comparar las soluciones.
+          </p>
+        </section>
+        <section class="section" id="tarea">
+          <span class="tag">Consigna general</span>
+          <h2>Cómo se organiza el trabajo</h2>
+          <ol>
+            <li>
+              <strong>Crear:</strong> publicar un desafío sin resolver y
+              preparar una solución propia.
+            </li>
+            <li>
+              <strong>Resolver:</strong> resolver el desafío de otro grupo
+              asignado por el docente.
+            </li>
+            <li>
+              <strong>Comparar:</strong> publicar la solución propia y comentar
+              la recibida.
+            </li>
+          </ol>
+          <p>
+            Se utilizará
+            <strong>un único Padlet para todas las comisiones</strong>, con una
+            fila o columna por comisión. Cada grupo publicará su desafío en el
+            espacio de su comisión. Las resoluciones y los comentarios se
+            vincularán a la publicación del desafío correspondiente.
+          </p>
+          <p>
+            <a
+              class="boton-creador"
+              href="https://pilasbloques.program.ar/online/#/creador/seleccionar"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Abrir el creador de desafíos</a
+            >
+          </p>
+        </section>
+        <section class="section" id="etapa1">
+          <span class="tag">Primera etapa</span>
+          <h2>Crear y publicar un desafío</h2>
+          <p>
+            Inventar un desafío en Pilas Bloques en el que resulte útil utilizar
+            procedimientos con parámetros.
+          </p>
+          <h3>Condiciones</h3>
+          <ul>
+            <li>
+              La solución debe incluir un procedimiento con parámetros que se
+              utilice con distintos valores.
+            </li>
+            <li>
+              Puede haber uno o más escenarios; la solución debe funcionar en
+              todos ellos.
+            </li>
+            <li>
+              Se pueden incorporar otros contenidos trabajados. No es necesario
+              utilizarlos todos ni crear un escenario grande.
+            </li>
+          </ul>
+          <h3>Qué publicar en el Padlet</h3>
+          <ol>
+            <li>
+              <strong>Identificación:</strong> título del desafío, grupo,
+              comisión e integrantes.
+            </li>
+            <li>
+              <strong>Enunciado:</strong> qué debe lograr el personaje y las
+              condiciones del problema, sin indicar cómo resolverlo.
+            </li>
+            <li>
+              <strong>Escenario:</strong> captura completa y clara, acompañada
+              de una descripción que puede formar parte del enunciado.
+            </li>
+            <li><strong>Archivo de Pilas Bloques sin resolver.</strong></li>
+          </ol>
+          <p>
+            <strong>Antes de publicar:</strong> comprobar que el archivo se abre
+            y que el desafío tiene solución. Preparar y probar una solución
+            propia, pero conservarla sin publicar hasta el cierre del
+            intercambio.
+          </p>
+        </section>
+        <section class="section" id="etapa2">
+          <span class="tag">Segunda etapa</span>
+          <h2>Resolver el desafío de otro grupo</h2>
+          <p>
+            El docente asignará los intercambios después de la primera entrega.
+            Cada grupo deberá descargar el desafío asignado, resolverlo
+            utilizando un procedimiento con parámetros con distintos valores y
+            probar su funcionamiento.
+          </p>
+          <h3>Qué publicar como respuesta al desafío</h3>
+          <ul>
+            <li>Grupo, comisión e integrantes que lo resolvieron.</li>
+            <li>
+              Archivo con la solución y una captura legible de los bloques.
+            </li>
+            <li>
+              Una explicación breve: qué hace el procedimiento, qué representa
+              el parámetro y cómo se utiliza con distintos valores.
+            </li>
+          </ul>
+       
+        </section>
+        <section class="section" id="cierre">
+          <span class="tag">Cierre escrito</span>
+          <h2>Comparar las soluciones</h2>
+          <p>
+            Después de recibir la resolución del otro grupo, publicar la
+            <strong>solución propia</strong> en el mismo hilo, con una breve
+            explicación de la utilidad del parámetro.
+          </p>
+          <p>
+            Probar la solución recibida y escribir un comentario breve que
+            indique:
+          </p>
+          <ul>
+            <li>Si cumple el objetivo del desafío.</li>
+            <li>Una semejanza o diferencia con la solución propia.</li>
+            <li>
+              Si fue necesario aclarar o corregir algo durante el intercambio.
+            </li>
+          </ul>
+          <p>
+            Si se encuentra un error, describirlo con respeto y precisión. La
+            evaluación del trabajo corresponde al docente.
+          </p>
+        </section>
+        <section class="section" id="evaluacion">
+          <span class="tag">Criterios</span>
+          <h2>Qué se evaluará</h2>
+          <ul>
+            <li>Claridad del enunciado y su relación con el escenario.</li>
+            <li>Uso adecuado de los procedimientos con parámetros.</li>
+            <li>
+              Funcionamiento de las soluciones y claridad de las explicaciones.
+            </li>
+            <li>
+              Participación en el intercambio y cumplimiento de las entregas.
+            </li>
+          </ul>
+        </section>
+        <section class="section" id="entrega">
+          <span class="tag">Entrega grupal</span>
+          <h2>Fechas y entrega en Padlet</h2>
+          <p>
+            <strong>Todas las entregas se realizan en el Padlet único.</strong>
+            Publicar el desafío en la fila o columna de la comisión y mantener
+            las respuestas vinculadas al desafío correspondiente.
+          </p>
+          <dl class="date-list">
+            <dt>Etapa 1 · Desafío sin resolver</dt>
+            <dd>Fecha a confirmar por el docente.</dd>
+            <dt>Etapa 2 · Resolución del desafío asignado</dt>
+            <dd>Fecha a confirmar por el docente.</dd>
+            <dt>Cierre · Solución propia y comentario</dt>
+            <dd>Plazo a confirmar por el docente.</dd>
+          </dl>
+          <!-- REEMPLAZAR https://padlet.com/ POR EL ENLACE DEL PADLET ÚNICO DEL TP2 -->
+          <p>
+            <a
+              class="boton-creador"
+              href="https://padlet.com/tmolinajulietatv/tp2-introduccion-a-la-logica-y-problemas-computacionales-s024nhvfu0h1y5b45vga/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Ir al Padlet de entrega</a
+            >
+          </p>
+        
+        </section>
+        <footer class="footer">
+          Introducción a la Lógica y Problemas Computacionales · UNAHUR · 2026
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

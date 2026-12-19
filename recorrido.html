@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Aprender a programar con desafíos, proyecto +TEC UNAHUR 2025: avances y resultados de la enseñanza de ILyPC con Pilas Bloques, cuatrimestre a cuatrimestre.">
+  <link rel="icon" href="imagenes/Favicon_Pilas_Bloques_ILYPC/favicon.ico" sizes="any">
+  <link rel="icon" href="imagenes/Favicon_Pilas_Bloques_ILYPC/favicon-pilas-bloques.svg" type="image/svg+xml">
+  <link rel="icon" href="imagenes/Favicon_Pilas_Bloques_ILYPC/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="imagenes/Favicon_Pilas_Bloques_ILYPC/favicon-192.png">
+  <title>Aprender a programar con desafíos · +TEC UNAHUR 2025</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    /* Ajustes propios del recorrido: usan los colores y tipografías del sitio. */
+    .gallery-page .gallery-hero h1 em { color: var(--green); font-weight: 400; }
+    .hero-layout { display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr); gap:clamp(2rem, 5vw, 5rem); align-items:center; }
+    .hero-layout .hero-copy { min-width:0; }
+    .hero-layout .hero-copy > p:last-child { max-width:720px; color:var(--muted); font-size:1.12rem; line-height:1.7; margin:2rem 0 0; }
+    .hero-photo { margin:0; padding:clamp(.75rem, 2vw, 1.5rem); background:#d9ec9b; box-shadow:14px 14px 0 #17332b; transform:rotate(1deg); }
+    .hero-photo img { display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border:5px solid #fff; }
+
+    .route-stats { grid-template-columns:repeat(6, 1fr); margin-top:-36px; }
+    .route-stats div { padding:1.4rem 1.3rem; flex-direction:column; gap:.3rem; }
+
+    .timeline { display:grid; gap:1.25rem; margin-top:3.5rem; }
+    .step { display:grid; grid-template-columns:150px minmax(0, 1fr) minmax(0, .8fr); min-height:240px; border:1px solid var(--line); background:#fff; box-shadow:0 6px 22px rgba(23,51,43,.07); }
+    .step .tp-meta strong { font-size:2.4rem; }
+    .step .tp-body h3 { margin-top:.2rem; }
+    .step figure { margin:0; background:var(--ink); padding:.55rem; }
+    .step figure img { display:block; width:100%; height:100%; min-height:220px; object-fit:cover; }
+    .step-final { grid-template-columns:150px minmax(0, 1fr); background:var(--lime); border-color:var(--lime); }
+    .step-final .tp-body > p { color:var(--ink); }
+    .step-final .big { display:block; font:400 clamp(3rem, 7vw, 5rem)/1 Georgia, serif; color:var(--ink); }
+    .closing-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin:1.25rem 0; }
+    .closing-metric { border-top:1px solid rgba(23,51,43,.35); padding:1rem 0; }
+    .closing-metric strong { display:block; font-size:1rem; margin:.4rem 0; line-height:1.35; }
+    .closing-metric p { font-size:.88rem; line-height:1.55; margin:0; }
+    @media (max-width:650px) { .closing-metrics { grid-template-columns:1fr; gap:.5rem; } }
+
+    @media (max-width:1000px) { .route-stats { grid-template-columns:repeat(3, 1fr); } .step { grid-template-columns:120px minmax(0, 1fr); } .step figure { grid-column:1 / -1; } .step figure img { height:280px; } }
+    @media (max-width:900px) { .hero-layout { grid-template-columns:1fr; } .hero-photo { max-width:40rem; margin-bottom:1rem; } .route-stats { margin-top:0; } }
+    @media (max-width:650px) { .route-stats { grid-template-columns:1fr 1fr; } .step { grid-template-columns:1fr; } .step .tp-meta { flex-direction:row; align-items:baseline; gap:1rem; } .step figure img { height:220px; } }
+  </style>
+  <script src="js/sitio.js" defer></script>
+</head>
+<body class="gallery-page">
+<a class="skip-link" href="#recorrido">Saltar a los avances</a>
+<header class="site-header">
+  <a class="brand" href="index.html#inicio" aria-label="Volver al inicio del sitio"><img src="imagenes/unahur.png" alt="Universidad Nacional de Hurlingham"></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menú</button>
+  <nav id="main-nav" aria-label="Navegación principal">
+    <a href="index.html#proyecto">Proyecto</a>
+    <div class="nav-group">
+      <a href="recorrido.html" class="is-current" aria-current="page">+TEC UNAHUR</a>
+      <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-recorrido" aria-label="Mostrar las páginas del proyecto +TEC UNAHUR">▾</button>
+      <div class="submenu" id="submenu-recorrido">
+        <a href="recorrido.html" aria-current="page">Avances y resultados</a>
+        <a href="jadicc-2026.html">JADiCC 2026</a>
+      </div>
+    </div>
+    <a href="index.html#materiales">Materiales</a>
+    <a href="index.html#trabajos-practicos">Trabajos prácticos</a>
+    <a href="index.html#equipo">Equipo</a>
+    <a href="formacion-docente.html">Formación docente</a>
+    <a href="galeria.html">Momentos</a>
+  </nav>
+</header>
+
+<main>
+  <header class="gallery-hero">
+    <a class="gallery-back" href="index.html">← Volver al sitio del proyecto</a>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">Proyecto +TEC UNAHUR 2025</p>
+        <h1>Aprender a programar <em>con desafíos</em></h1>
+        <p>Avances y resultados del proyecto. Cómo rediseñamos la enseñanza de Introducción a la Lógica y Problemas Computacionales con Pilas Bloques, una herramienta de programación visual desarrollada en el marco de la iniciativa Program.AR de la Fundación Sadosky. Cuatrimestre a cuatrimestre, desarrollamos contenidos propios, secuencias de desafíos y material reutilizable para todas las comisiones.</p>
+      </div>
+      <figure class="hero-photo"><img src="imagenes/galeria/PilasBloquesAction.jpeg" alt="Estudiantes trabajando con Pilas Bloques en clase"></figure>
+    </div>
+  </header>
+
+  <section class="stats route-stats" aria-label="El proyecto en números">
+    <div><strong>193</strong><span>ejercicios en total, incluidas las evaluaciones</span></div>
+    <div><strong>7</strong><span>unidades</span></div>
+    <div><strong>6</strong><span>guías prácticas</span></div>
+    <div><strong>7</strong><span>presentaciones</span></div>
+    <div><strong>6</strong><span>trabajos prácticos</span></div>
+    <div><strong>1</strong><span>jornada de formación docente</span></div>
+  </section>
+
+  <section class="section" id="recorrido" aria-labelledby="recorrido-titulo">
+    <div class="section-heading"><p class="eyebrow">Paso a paso</p><h2 id="recorrido-titulo">Cómo avanzamos</h2></div>
+
+    <div class="timeline">
+      <article class="step">
+        <div class="tp-meta"><span>El punto de partida</span><strong>01</strong></div>
+        <div class="tp-body">
+          <h3>Tres pilares y siete unidades</h3>
+          <p>Una progresión didáctica desde los primeros programas hasta los parámetros, desafíos propios para cada concepto y material reutilizable. Siete unidades, de la programación a los procedimientos con parámetros, con siete presentaciones y seis guías prácticas (unidades 2 a 7).</p>
+          <div class="tp-actions"><a href="index.html#materiales">Ver los materiales</a></div>
+        </div>
+        <figure><img src="imagenes/galeria/TM_PILAS_BLOQUES.jpeg" alt="Estudiantes y docentes en una clase de simulación con Pilas Bloques" loading="lazy"></figure>
+      </article>
+
+      <article class="step">
+        <div class="tp-meta"><span>2.º cuatrimestre 2025</span><strong>02</strong></div>
+        <div class="tp-body">
+          <h3>Los primeros trabajos prácticos</h3>
+          <p>Los primeros trabajos prácticos integradores con Pilas Bloques. Cada comisión publicó sus producciones, y estudiantes presentaron sus trabajos en la Noche de las Universidades 2025.</p>
+          <div class="tp-actions"><a href="trabajos-practicos/tp1-hay-equipo-2c-2025.html">TP 1</a><a href="trabajos-practicos/tp2-equipo-parametrizado-2c-2025.html">TP 2</a><a href="trabajos-practicos/entregas-2025.html">Producciones 2025</a></div>
+        </div>
+        <figure><img src="imagenes/galeria/NocheDeLasUNIVERSIDADES2025.jpeg" alt="Estudiantes presentando sus producciones en la Noche de las Universidades 2025" loading="lazy"></figure>
+      </article>
+
+      <article class="step">
+        <div class="tp-meta"><span>1.er cuatrimestre 2026</span><strong>03</strong></div>
+        <div class="tp-body">
+          <h3>Trabajos prácticos con temáticas de actualidad</h3>
+          <p>Los trabajos prácticos se plantean a partir de temáticas de actualidad, y los estudiantes pasan de resolver desafíos a diseñarlos. Las clases se apoyan en la simulación y en probar soluciones en Pilas Bloques.</p>
+          <div class="tp-actions"><a href="trabajos-practicos/tp1-memoria-1c-2026.html">TP 1</a><a href="trabajos-practicos/tp2-parametros-1c-2026.html">TP 2</a></div>
+        </div>
+        <figure><img src="imagenes/galeria/Ejercicios1C_2026.jpeg" alt="Estudiantes explorando un desafío de Pilas Bloques en computadoras" loading="lazy"></figure>
+      </article>
+
+      <article class="step">
+        <div class="tp-meta"><span>2026</span><strong>04</strong></div>
+        <div class="tp-body">
+          <h3>Formación docente</h3>
+          <p>Una jornada en el campo de deportes de la UNAHUR con Rocío González y Alfredo Sanzo, quienes compartieron los orígenes y el sentido pedagógico de Pilas Bloques. Docentes, asistentes y ayudantes participaron en la construcción de problemas y reflexionaron sobre el diseño de desafíos para enseñar, aprender y evaluar conceptos de programación.</p>
+          <div class="tp-actions"><a href="formacion-docente.html">Ver la jornada</a></div>
+        </div>
+        <figure><img src="imagenes/capacitacion-docente/Rocio_Alfredo.jpeg" alt="Alfredo Sanzo y Rocío Gonzalez presentan la actividad"  loading="lazy"></figure>
+      </article>
+
+      <article class="step">
+        <div class="tp-meta"><span>Julio y 2.º cuatrimestre 2026</span><strong>05</strong></div>
+        <div class="tp-body">
+          <h3>Integrador y nuevos trabajos prácticos</h3>
+          <p>El integrador de julio y dos nuevos trabajos prácticos: uno a partir de una temática de actualidad y otro en el que cada grupo crea un desafío, resuelve el de otro grupo y compara las soluciones.</p>
+          <div class="tp-actions"><a href="trabajos-practicos/tp1-malvinas-2c-2026.html">TP 1</a><a href="trabajos-practicos/tp2-parametros-2c-2026.html">TP 2</a><a href="galeria.html">Momentos en las aulas</a></div>
+        </div>
+        <figure><img src="imagenes/galeria/integradorJulio26.jpeg" alt="Docente acompañando la resolución de una actividad de programación" loading="lazy"></figure>
+      </article>
+
+      <article class="step">
+        <div class="tp-meta"><span>Octubre 2026 · JADiCC</span><strong>06</strong></div>
+        <div class="tp-body">
+          <h3>La experiencia, compartida</h3>
+          <p>En octubre presentamos la experiencia en las Jornadas Argentinas de Didáctica de las Ciencias de la Computación, en Concepción del Uruguay: más de 2.300 estudiantes en 45 comisiones, 72 ejercicios nuevos incorporados a las guías y unas 360 entregas en Padlet. Los datos corresponden a los dos primeros cuatrimestres de implementación (2025 y 2026).</p>
+          <div class="tp-actions"><a href="jadicc-2026.html">Ver la experiencia</a></div>
+        </div>
+        <figure><img src="imagenes/jadicc-2026/portada-jadicc.jpeg" alt="Presentación de la experiencia en JADiCC 2026" loading="lazy"></figure>
+      </article>
+
+      <article class="step step-final">
+        <div class="tp-meta"><span>Al cierre</span><strong>07</strong></div>
+        <div class="tp-body">
+          <h3>Producción de materiales del proyecto</h3>
+          <div class="closing-metrics">
+            <div class="closing-metric">
+              <span class="big">72</span>
+              <strong>Ejercicios nuevos en las guías</strong>
+              <p>Dato presentado en las JADiCC 2026, correspondiente a los dos primeros cuatrimestres de implementación.</p>
+            </div>
+            <div class="closing-metric">
+              <span class="big">193</span>
+              <strong>Ejercicios en total al cierre</strong>
+              <p>Incluye guías, trabajos prácticos, actividades integradoras, parciales y recuperatorios.</p>
+            </div>
+          </div>
+          <p>Las cifras corresponden a distintos alcances de producción: la primera se refiere a los nuevos ejercicios de las guías; la segunda, al conjunto de ejercicios desarrollados en el proyecto.</p>
+          <div class="tp-actions"><a href="index.html#materiales">Todos los materiales</a><a href="index.html#equipo">Conocé al equipo</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer><div><strong>Introducción a la Lógica y Problemas Computacionales</strong><span>Universidad Nacional de Hurlingham · <span data-year>2026</span></span></div><div class="footer-contact"><p>Proyecto educativo con Pilas Bloques</p><p>Contacto: <a href="mailto:informatica@unahur.edu.ar">informatica@unahur.edu.ar</a></p></div></footer>
+</body>
+</html>
