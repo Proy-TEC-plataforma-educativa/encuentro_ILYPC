@@ -12,3 +12,19 @@ if (button && nav) {
     nav.classList.remove('open');
   }));
 }
+
+document.querySelectorAll('.nav-group').forEach(group => {
+  const toggle = group.querySelector('.submenu-toggle');
+  if (!toggle) return;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    group.classList.toggle('open', !open);
+  });
+  group.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { toggle.setAttribute('aria-expanded', 'false'); group.classList.remove('open'); toggle.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (!group.contains(e.target)) { toggle.setAttribute('aria-expanded', 'false'); group.classList.remove('open'); }
+  });
+});

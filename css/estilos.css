@@ -62,3 +62,26 @@
 @media(max-width:900px){.moments-invite{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-item-tall{grid-row:auto}.gallery-item-tall .gallery-open img{height:360px}.gallery-note{grid-template-columns:1fr;gap:2rem}}
 @media(max-width:650px){.moments-invite{margin:0 0 4rem}.moments-collage{min-height:300px}.moments-collage img{height:286px}.gallery-hero{padding-top:2rem}.gallery-back{margin-bottom:2.5rem}.gallery-intro{flex-direction:column;gap:1rem}.gallery-intro span{align-self:flex-start;white-space:normal}.gallery-grid{grid-template-columns:1fr;padding-top:2rem;padding-bottom:3rem}.gallery-item-wide{grid-column:auto}.gallery-open img,.gallery-item-wide .gallery-open img,.gallery-item-tall .gallery-open img{height:280px}.gallery-note{margin:0 0 4rem}}
 @media(prefers-reduced-motion:reduce){.gallery-open img,.gallery-open>span{transition:none}}
+
+/* Con una cantidad par de TP, la última tarjeta no ocupa todo el ancho */
+.tp-card:nth-child(even):last-child{grid-column:auto}
+
+/* Submenú de Recorrido */
+.nav-group{position:relative;display:flex;align-items:center;gap:.15rem}
+.submenu-toggle{border:0;background:transparent;color:var(--ink);font-size:.8rem;padding:.35rem .3rem;cursor:pointer;border-radius:4px;line-height:1}
+.submenu-toggle:hover,.submenu-toggle:focus-visible{color:var(--green);outline:2px solid var(--lime);outline-offset:1px}
+.submenu{position:absolute;top:100%;left:-1rem;min-width:15rem;padding:.6rem 0;margin-top:.6rem;background:#fff;border:1px solid var(--line);border-top:4px solid var(--lime);box-shadow:0 14px 32px rgba(23,51,43,.14);display:none;flex-direction:column;z-index:40}
+.submenu::before{content:"";position:absolute;left:0;right:0;top:-1rem;height:1rem}
+.submenu a{display:block;padding:.65rem 1.2rem;white-space:nowrap}
+.submenu a:hover,.submenu a:focus-visible{background:var(--cream)}
+.nav-group:hover .submenu,.submenu:focus-within,.nav-group.open .submenu{display:flex}
+.site-header nav a.is-current{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.site-header nav .submenu a[aria-current="page"]{color:var(--green);text-decoration:none;box-shadow:inset 4px 0 0 var(--green)}
+@media(max-width:780px){.nav-group{display:contents}.submenu-toggle{display:none}.submenu{display:flex;position:static;grid-column:1/-1;min-width:0;margin:0 0 .3rem;padding:.2rem 0 .2rem .8rem;border:0;border-left:3px solid var(--lime);box-shadow:none;background:transparent}.submenu::before{display:none}.submenu a{padding:.35rem .4rem;white-space:normal}}
+
+/* Contacto en el pie */
+footer .footer-contact{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end;text-align:right;max-width:30rem}
+footer .footer-contact p{margin:0}
+footer .footer-contact p a{display:inline;color:var(--lime);font-weight:800;text-underline-offset:4px}
+footer .footer-contact p a:hover,footer .footer-contact p a:focus-visible{color:#fff}
+@media(max-width:650px){footer .footer-contact{align-items:flex-start;text-align:left}}
